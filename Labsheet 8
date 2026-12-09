@@ -1,0 +1,84 @@
+from typing import Optional
+
+class BSTNode:
+    def __init__(self, key: int):
+        self.key: int = key
+        self.left: Optional['BSTNode'] = None
+        self.right: Optional['BSTNode'] = None
+
+class BinarySearchTree:
+    def __init__(self):
+        self.root: Optional[BSTNode] = None
+
+    # 1. Insertion
+    def insert(self, key: int) -> None:
+        self.root = self._insert(self.root, key)
+
+    def _insert(self, node: Optional[BSTNode], key: int) -> BSTNode:
+        if node is None:
+            return BSTNode(key)
+        if key < node.key:
+            node.left = self._insert(node.left, key)
+        elif key > node.key:
+            node.right = self._insert(node.right, key)
+        return node
+
+    # 2. Search (with path tracking, as started in your notes)
+    def search(self, key: int) -> tuple[bool, list[int]]:
+        path: list[int] = []
+        current = self.root
+        while current is not None:
+            path.append(current.key)
+            if key == current.key:
+                return True, path
+            elif key < current.key:
+                current = current.left
+            else:
+                current = current.right
+        return False, path
+
+    # 3. Ordered Deletion (using Inorder Successor)
+    def delete(self, key: int) -> None:
+        self.root = self._delete(self.root, key)
+
+    def _delete(self, node: Optional[BSTNode], key: int) -> Optional[BSTNode]:
+        if node is None:
+            return None
+
+        # Step 1: Locate the node to delete
+        if key < node.key:
+            node.left = self._delete(node.left, key)
+        elif key > node.key:
+            node.right = self._delete(node.right, key)
+        else:
+            # Case 1 & 2: Node has 0 or 1 child
+            if node.left is None:
+                return node.right
+            elif node.right is None:
+                return node.left
+
+            # Case 3: Node has 2 children -> replace with Inorder Successor
+            # (smallest value in the right subtree)
+            successor = self._min_value_node(node.right)
+            node.key = successor.key
+            node.right = self._delete(node.right, successor.key)
+
+        return node
+
+    def _min_value_node(self, node: BSTNode) -> BSTNode:
+        current = node
+        while current.left is not None:
+            current = current.left
+        return current
+
+    # Helper: Inorder Traversal (prints keys in sorted order)
+    def inorder(self) -> list[int]:
+        result: list[int] = []
+        self._inorder(self.root, result)
+        return result
+
+    def _inorder(self, node: Optional[BSTNode], result: list[int]) -> None:
+        if node is not None:
+            self._inorder(node.left, result)
+            result.append(node.key)
+            self._inorder(node.right, result)
