@@ -1,0 +1,101 @@
+class Node:
+    def __init__(self, data):
+        # Dynamic node generation storing data and next pointer
+        self.data = data
+        self.next = None
+
+
+class SinglyLinkedList:
+    def __init__(self):
+        self.head = None
+
+    # 1. Insertion at the head (beginning)
+    def insert_head(self, data):
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
+
+    # 2. Insertion at the tail (end)
+    def insert_tail(self, data):
+        new_node = Node(data)
+        if self.head is None:
+            self.head = new_node
+            return
+
+        temp = self.head
+        while temp.next is not None:
+            temp = temp.next
+        temp.next = new_node
+
+    # 3. Insertion at a specified index position (0-based)
+    def insert_at_index(self, data, index):
+        if index < 0:
+            print("Invalid index.")
+            return
+
+        if index == 0:
+            self.insert_head(data)
+            return
+
+        new_node = Node(data)
+        temp = self.head
+        current_pos = 0
+
+        # Traverse to the node right before the target index
+        while temp is not None and current_pos < index - 1:
+            temp = temp.next
+            current_pos += 1
+
+        if temp is None:
+            print("Index out of bounds.")
+            return
+
+        new_node.next = temp.next
+        temp.next = new_node
+
+    # 4. Node detection using a matching target data key
+    def search(self, key):
+        temp = self.head
+        index = 0
+        while temp is not None:
+            if temp.data == key:
+                return index  # Key found at this position
+            temp = temp.next
+            index += 1
+        return -1  # Key not found
+
+    # 5. Forward list traversal printing all live data links
+    def display(self):
+        if self.head is None:
+            print("List is empty (None)")
+            return
+
+        temp = self.head
+        elements = []
+        while temp is not None:
+            elements.append(str(temp.data))
+            temp = temp.next
+        print(" -> ".join(elements) + " -> None")
+
+
+# --- Example Usage ---
+if __name__ == "__main__":
+    sll = SinglyLinkedList()
+
+    # Insert elements
+    sll.insert_head(10)          # List: 10 -> None
+    sll.insert_tail(30)          # List: 10 -> 30 -> None
+    sll.insert_at_index(20, 1)   # List: 10 -> 20 -> 30 -> None
+    sll.insert_tail(40)          # List: 10 -> 20 -> 30 -> 40 -> None
+
+    # Forward traversal
+    print("Linked List:")
+    sll.display()
+
+    # Node detection
+    target = 30
+    pos = sll.search(target)
+    if pos != -1:
+        print(f"Key {target} found at index {pos}.")
+    else:
+        print(f"Key {target} not found.")
