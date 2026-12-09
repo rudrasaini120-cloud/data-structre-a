@@ -1,0 +1,71 @@
+class MinHeap:
+    def __init__(self, a=None):
+        self.a = list(a) if a is not None else []
+        self.build()
+
+    def build(self):
+        # Start from the last non-leaf node and bubble down
+        for i in range(len(self.a) // 2 - 1, -1, -1):
+            self.down(i)
+
+    def down(self, i):
+        n = len(self.a)
+        l = 2 * i + 1
+        r = 2 * i + 2
+        s = i  # Track index of the smallest value
+
+        if l < n and self.a[l] < self.a[s]:
+            s = l
+        if r < n and self.a[r] < self.a[s]:
+            s = r
+        if s != i:
+            self.a[i], self.a[s] = self.a[s], self.a[i]
+            self.down(s)
+
+    def insert(self, v):
+        self.a.append(v)
+        i = len(self.a) - 1
+        # Bubble up while parent is greater than current node
+        while i > 0 and self.a[(i - 1) // 2] > self.a[i]:
+            parent = (i - 1) // 2
+            self.a[i], self.a[parent] = self.a[parent], self.a[i]
+            i = parent
+
+
+class MaxHeap:
+    def __init__(self, a=None):
+        self.a = list(a) if a is not None else []
+        self.build()
+
+    def build(self):
+        # Start from the last non-leaf node and bubble down
+        for i in range(len(self.a) // 2 - 1, -1, -1):
+            self.down(i)
+
+    def down(self, i):
+        n = len(self.a)
+        l = 2 * i + 1
+        r = 2 * i + 2
+        s = i  # Track index of the largest value
+
+        if l < n and self.a[l] > self.a[s]:
+            s = l
+        if r < n and self.a[r] > self.a[s]:
+            s = r
+        if s != i:
+            self.a[i], self.a[s] = self.a[s], self.a[i]
+            self.down(s)
+
+    def insert(self, v):
+        self.a.append(v)
+        i = len(self.a) - 1
+        # Bubble up while parent is smaller than current node
+        while i > 0 and self.a[(i - 1) // 2] < self.a[i]:
+            parent = (i - 1) // 2
+            self.a[i], self.a[parent] = self.a[parent], self.a[i]
+            i = parent
+
+
+# Example usage from the bottom of the page:
+print(MinHeap([5, 2, 9, 1, 7]).a)  # Output: [1, 2, 9, 5, 7]
+print(MaxHeap([5, 2, 9, 1, 7]).a)  # Output: [9, 7, 5, 1, 2]
