@@ -1,0 +1,33 @@
+import time
+
+
+def linear_search(data, key):
+    for index, value in enumerate(data):
+        if value == key:
+            return index
+    return -1
+
+
+array_sizes = [10000, 50000, 100000]
+print("Linear Search Time Complexity Analysis\n")
+
+for size in array_sizes:
+    # Create a list of integers from 0 to size - 1
+    numbers = list(range(size))
+
+    # Set key to -1 (not in list) to reliably measure worst-case O(n) time
+    # Alternatively, use: key = int(input(f"Enter target for array size {size}: "))
+    key = -1
+
+    start = time.perf_counter_ns()
+    position = linear_search(numbers, key)
+    end = time.perf_counter_ns()
+
+    # Convert nanoseconds to microseconds (1 microsecond = 1,000 nanoseconds)
+    time_taken = (end - start) / 1000
+
+    print(f"Array Size     : {size}")
+    print(f"Target         : {key}")
+    print(f"Index Found    : {position}")
+    print(f"Execution Time : {time_taken:.3f} microseconds")
+    print("-" * 40)
